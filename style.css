@@ -1,0 +1,137 @@
+:root {
+    --netflix-red: #e50914; /* cor vermelha característica da Netflix */
+    --dark-bg: #141414; /* cor de fundo da página */
+    --lighter-bg: #141414; /* cor de fundo para elementos secundários */
+    --text-primary: #ffffff; /* cor do texto padrão */
+    --text-secundary: #808080; /* cor cinza para elementos secundários */
+    --hover-color: #e5e5e5; /* cor para hover em botões */
+}
+
+body {
+    background-color: var(--dark-bg); /* cor de fundo da página */
+    color: var(--text-primary); /* cor do texto padrão */
+    margin: 0; /* remove margens padrão do navegador */
+    display: flex; /* usa flexbox para centralizar conteúdo */
+    align-items: center; /* alinha verticalmente ao centro */
+    justify-content: center; /* alinha horizontalmente ao centro */
+    height: 100vh; /* ocupa 100% da altura da janela */
+    font-family: 'Geist', sans-serif; /* define fonte global */
+}
+
+.conteudo-principal {
+    text-align: center; /* texto centralizado */
+    width: 100%; /* largura cheia do container pai */
+    max-width: 1200px; /* largura máxima para não esticar demais */
+    padding: 20px; /* espaçamento interno */
+}
+
+h1 {
+    font-size: 3.5vw; /* tamanho responsivo com base na largura da viewport */
+    font-weight: 300; /* peso de fonte leve */
+    margin-bottom: 30px; /* espaço abaixo do título */
+    letter-spacing: 1px; /* espaçamento entre letras */
+}
+
+.lista-perfis {
+    display: flex; /* layout em linha por padrão */
+    justify-content: center; /* centraliza itens horizontalmente */
+    flex-wrap: wrap; /* permite quebra de linha nos itens */
+    gap: 2vw; /* espaçamento entre itens */
+    margin-bottom: 50px; /* espaço abaixo da lista */
+    list-style: none; /* remove marcadores de lista */
+    padding: 0; /* remove padding padrão de lista */
+}
+
+.item-perfil {
+    width: 10vw; /* largura relativa à viewport */
+    min-width: 120px; /* largura mínima fixa */
+    max-width: 200px; /* largura máxima fixa */
+}
+
+.perfil {
+    display: flex; /* flex container para conteúdo do perfil */
+    flex-direction: column; /* itens empilhados verticalmente */
+    align-items: center; /* centra itens no eixo transversal */
+    transition: transform 0.3s ease, filter 0.3s ease; /* Suaviza animações de hover em 0.3s */
+    text-decoration: none; /* remove sublinhado de links */
+    color: inherit; /* herda cor do elemento pai */
+}
+
+.perfil:hover {
+    transform: scale(1.1); /* zoom leve ao passar o mouse */
+    filter: brightness(1.2); /* aumenta brilho da imagem */
+}
+
+/* ---------- AVATAR ---------- */
+
+.avatar-container {
+    margin: 0; /* sem margem externa */
+    width: 100%; /* ocupa toda a largura do pai */
+    display: flex; /* flex container */
+    flex-direction: column; /* empilha itens */
+    align-items: center; /* centraliza itens */
+}
+
+.icone-avatar {
+    display: block; /* permite dimensionamento correto */
+    width: 100%; /* tamanho total do container */
+    max-width: 200px; /* opcional: controla o tamanho máximo */
+    aspect-ratio: 1 / 1; /* mantém proporção quadrada */
+}
+
+.icone-avatar img {
+    display: block; /* remove espaçamento inline */
+    width: 100%; /* preenche largura do container */
+    height: 100%; /* preenche altura do container */
+    object-fit: cover; /* cobre o espaço recortando proporcionalmente */
+    border-radius: 8px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.7); /* sombra sutil para profundidade */
+    outline: 2px solid transparent; /* contorno invisível inicial */
+    transition: outline-color 0.3s; /* anima mudança da cor do contorno */
+    border: 3px solid transparent; /* borda transparente para evitar mudança de layout no hover */
+}
+
+/* ---------- NOME ---------- */
+
+.nome-perfil {
+    font-size: 1.7vw; /* tamanho responsivo do texto */
+    margin-top: 10px; /* espaço acima do nome */
+    color: var(--text-secundary); /* cor cinza inicial */
+    font-weight: 400; /* peso normal da fonte */
+    transition: color 0.3s; /* anima mudança de cor */
+}
+
+/* ---------- HOVER UNIFICADO ---------- */
+
+.perfil:hover img {
+    border: 3px solid var(--netflix-red);
+    box-shadow: 0 12px 24px rgba(229, 9, 20, 0.5);
+}
+
+.perfil:hover .nome-perfil {
+    color: var(--text-primary); /* nome fica branco no hover */
+}
+
+/* ---------- GERENCIAR ---------- */
+
+.gerenciar {
+    margin-top: 20px; /* espaço acima do bloco de gerenciar */
+}
+
+.botao-gerenciar {
+    background: transparent; /* fundo transparente */
+    border: 1px solid grey; /* borda cinza */
+    color: grey; /* cor do texto */
+    padding: 10px 30px; /* espaçamento interno */
+    font-size: 1vw; /* tamanho de fonte relativo à viewport */
+    text-transform: uppercase; /* texto em maiúsculas */
+    letter-spacing: 2px; /* espaçamento entre letras */
+    cursor: pointer; /* cursor de botão */
+    font-weight: 200; /* peso leve */
+    transition: all 0.3s; /* anima todas mudanças */
+}
+
+.botao-gerenciar:hover {
+    border-color: #e5e5e5; /* borda mais clara no hover */
+    color: #e5e5e5; /* texto mais claro no hover */
+}
